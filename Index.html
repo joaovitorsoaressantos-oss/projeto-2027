@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Projeto 1 Ano — Dez/2026 a Dez/2027</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --border: #263554;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    body.light-mode {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: rgba(5, 150, 105, 0.12);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 88px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .header-title h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-title p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .rule-banner {
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--warning);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .kpi-value {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    .kpi-label {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Cards & Sections */
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 14px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Date / Period Bar */
+    .period-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .period-bar button {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .period-center {
+      text-align: center;
+      flex: 1;
+    }
+
+    .period-center strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .period-center span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Progress Bars */
+    .progress-wrap {
+      margin-bottom: 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Habit Item */
+    .habit-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .habit-item.completed {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, var(--primary-soft) 0%, var(--surface) 100%);
+    }
+
+    .habit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .habit-info {
+      flex: 1;
+    }
+
+    .habit-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .habit-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .check-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: transparent;
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .check-btn.checked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Sub-controls (Water, Dual toggles, Timer, Pills) */
+    .sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .pill-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .pill-btn.accent {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+    }
+
+    .pill-btn.warn {
+      background: var(--warning-soft);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--warning);
+    }
+
+    /* Timer Display */
+    .timer-box {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .timer-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Inputs */
+    .text-input, .select-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      margin-top: 8px;
+      outline: none;
+    }
+
+    .text-input:focus, .select-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Primary CTA Buttons */
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* History List */
+    .history-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .history-meta {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      gap: 3px;
+    }
+
+    .nav-item span.nav-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--primary);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: var(--shadow);
+      transition: transform 0.28s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .exercise-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .ex-pill {
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .ex-pill.done {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .small-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">Salvo automaticamente</div>
+
+  <div class="container">
+    <!-- HEADER & KPI -->
+    <header class="header">
+      <div class="header-top">
+        <div class="header-title">
+          <h1>Projeto 1 Ano</h1>
+          <p>Dez/2026 a Dez/2027 • Constância & Disciplina</p>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="icon-btn" onclick="switchTab('historico')" title="Backup">💾 Backup</button>
+          <button class="icon-btn" onclick="toggleTheme()" title="Alternar tema">🌓</button>
+        </div>
+      </div>
+
+      <div class="rule-banner">
+        <span>⚖️</span>
+        <span>Regra de Ouro: Sem roubar e sem deixar devendo para a próxima semana.</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-streak">0d</span>
+          <span class="kpi-label">Sequência</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-cofre">R$ 0</span>
+          <span class="kpi-label">Cofre</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-biblia">0/1189</span>
+          <span class="kpi-label">Bíblia (Cap.)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpi-livros">0/12</span>
+          <span class="kpi-label">Livros</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: HOJE (METAS DIÁRIAS) -->
+    <section id="tab-hoje" class="tab-pane active">
+      <div class="period-bar">
+        <button onclick="changeDay(-1)" aria-label="Dia anterior">◀</button>
+        <div class="period-center">
+          <strong id="selected-date-label">Hoje</strong>
+          <span id="selected-date-sub">Segunda-feira</span>
+        </div>
+        <button onclick="changeDay(1)" aria-label="Próximo dia">▶</button>
+      </div>
+
+      <div id="past-week-lock-notice" class="rule-banner" style="display:none; background:var(--danger-soft); border-color:rgba(239,68,68,0.4); color:var(--danger);">
+        <span>🔒</span>
+        <span>Semana encerrada! Edição bloqueada pela regra "sem deixar devendo".</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Progresso das Metas Diárias</span>
+          <span id="daily-progress-text">0/5 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="daily-progress-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- 1. Conversa com Deus 2x ao dia -->
+      <div class="habit-item" id="card-god">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">🙏 Conversa com Deus (2x ao dia)</div>
+            <div class="habit-sub">Marque os dois momentos de oração do dia</div>
+          </div>
+          <button class="check-btn" id="chk-god-total" onclick="toggleGodBoth()">✓</button>
+        </div>
+        <div class="sub-controls">
+          <button class="pill-btn" id="btn-god-1" onclick="toggleGodPart(1)">1ª Conversa (Manhã)</button>
+          <button class="pill-btn" id="btn-god-2" onclick="toggleGodPart(2)">2ª Conversa (Noite)</button>
+        </div>
+      </div>
+
+      <!-- 2. Devocional de manhã -->
+      <div class="habit-item" id="card-devocional">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">📖 Devocional de manhã</div>
+            <div class="habit-sub">Tempo com a Palavra logo ao iniciar o dia</div>
+          </div>
+          <button class="check-btn" id="chk-devocional" onclick="toggleDailyBool('devocional')">✓</button>
+        </div>
+      </div>
+
+      <!-- 3. 3L de água por dia -->
+      <div class="habit-item" id="card-agua">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">💧 3L de água por dia</div>
+            <div class="habit-sub" id="agua-sub">0 ml / 3.000 ml (Faltam 3.000 ml)</div>
+          </div>
+          <button class="check-btn" id="chk-agua" onclick="toggleWaterFull()">✓</button>
+        </div>
+        <div class="sub-controls">
+          <button class="pill-btn accent" onclick="addWater(250)">+250 ml</button>
+          <button class="pill-btn accent" onclick="addWater(500)">+500 ml</button>
+          <button class="pill-btn" onclick="addWater(-250)">-250 ml</button>
+        </div>
+      </div>
+
+      <!-- 4. Proteínas em todas as refeições -->
+      <div class="habit-item" id="card-proteina">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">🥩 Proteínas em todas as refeições</div>
+            <div class="habit-sub">Café, almoço, lanche e jantar batidos</div>
+          </div>
+          <button class="check-btn" id="chk-proteina" onclick="toggleDailyBool('proteina')">✓</button>
+        </div>
+      </div>
+
+      <!-- 5. Celular após carona (Depois de 3h - Liberado apenas louvores) -->
+      <div class="habit-item" id="card-celular">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">📵 Celular após mensagem de carona (3h)</div>
+            <div class="habit-sub">Esperar 3h após a mensagem • Liberado apenas louvores</div>
+          </div>
+          <button class="check-btn" id="chk-celular" onclick="toggleDailyBool('celular')">✓</button>
+        </div>
+        <div class="sub-controls">
+          <div class="timer-box">
+            <div>
+              <div style="font-size:0.7rem; color:var(--text-muted); font-weight:700;">TIMER DA CARONA (3H)</div>
+              <div class="timer-clock" id="carona-timer-display">03:00:00</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="pill-btn warn" id="btn-carona-start" onclick="startCaronaTimer()">Iniciar 3h</button>
+              <button class="pill-btn" onclick="resetCaronaTimer()">Zerar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="finalizeDaySummary()">✅ Registrar Fechamento do Dia</button>
+    </section>
+
+    <!-- TAB 2: SEMANA (METAS SEMANAIS) -->
+    <section id="tab-semana" class="tab-pane">
+      <div class="period-bar">
+        <button onclick="changeWeek(-1)" aria-label="Semana anterior">◀</button>
+        <div class="period-center">
+          <strong id="week-range-label">Semana Atual</strong>
+          <span id="week-days-left">Seg a Dom</span>
+        </div>
+        <button onclick="changeWeek(1)" aria-label="Próxima semana">▶</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Metas Semanais Cumpridas</span>
+          <span id="weekly-progress-text">0/4 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="weekly-progress-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- 1. Exercícios pelo menos 5x -->
+      <div class="habit-item" id="wcard-exercicios">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">🏋️ Exercícios (Mínimo 5x na semana)</div>
+            <div class="habit-sub" id="w-ex-sub">0 de 5 treinos concluídos</div>
+          </div>
+          <span class="badge" id="badge-ex">0/5</span>
+        </div>
+        <div class="exercise-pills" id="exercise-pills-container">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- 2. Ler pelo menos 1 Capítulo inteiro da Bíblia -->
+      <div class="habit-item" id="wcard-biblia">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">📜 Leitura da Bíblia</div>
+            <div class="habit-sub" id="w-biblia-sub">Meta mínima: 1 cap/sem | Ritmo Bíblia toda: 23 cap/sem</div>
+          </div>
+          <span class="badge" id="badge-biblia">0 cap</span>
+        </div>
+        <div class="sub-controls">
+          <button class="pill-btn accent" onclick="addWeeklyChapters(1)">+1 Cap.</button>
+          <button class="pill-btn accent" onclick="addWeeklyChapters(3)">+3 Cap.</button>
+          <button class="pill-btn accent" onclick="addWeeklyChapters(5)">+5 Cap.</button>
+          <button class="pill-btn" onclick="addWeeklyChapters(-1)">-1</button>
+        </div>
+        <input type="text" id="w-biblia-note" class="text-input" placeholder="Ex: Gênesis 1 a 15, Salmos..." onchange="saveWeeklyNote('bibliaNote', this.value)" />
+      </div>
+
+      <!-- 3. 200 Min de caminhada -->
+      <div class="habit-item" id="wcard-caminhada">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">🚶 200 Min de caminhada</div>
+            <div class="habit-sub" id="w-cam-sub">0 / 200 minutos na semana</div>
+          </div>
+          <span class="badge" id="badge-cam">0/200m</span>
+        </div>
+        <div class="sub-controls">
+          <button class="pill-btn accent" onclick="addWalkMinutes(15)">+15 min</button>
+          <button class="pill-btn accent" onclick="addWalkMinutes(30)">+30 min</button>
+          <button class="pill-btn accent" onclick="addWalkMinutes(45)">+45 min</button>
+          <button class="pill-btn" onclick="addWalkMinutes(-15)">-15</button>
+        </div>
+      </div>
+
+      <!-- 4. Estudar sobre algo novo -->
+      <div class="habit-item" id="wcard-estudo">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">🧠 Estudar sobre algo novo</div>
+            <div class="habit-sub">Registre o tema estudado na semana e marque</div>
+          </div>
+          <button class="check-btn" id="chk-w-estudo" onclick="toggleWeeklyStudy()">✓</button>
+        </div>
+        <input type="text" id="w-estudo-topic" class="text-input" placeholder="O que você estudou esta semana?" onchange="saveWeeklyNote('studyTopic', this.value)" />
+      </div>
+
+      <button class="btn-primary" onclick="archiveCurrentWeek()">📌 Encerrar Semana & Salvar no Histórico</button>
+      <p class="small-note" style="text-align:center;">Ao encerrar, o resultado da semana fica travado no histórico para manter a disciplina.</p>
+    </section>
+
+    <!-- TAB 3: MÊS & ANO -->
+    <section id="tab-mes-ano" class="tab-pane">
+      <div class="section-title">
+        <span>📅 Metas Mensais</span>
+        <span class="badge" id="month-status-badge">0/3</span>
+      </div>
+
+      <div class="period-bar">
+        <button onclick="changeMonth(-1)">◀</button>
+        <div class="period-center">
+          <strong id="selected-month-label">Dezembro 2026</strong>
+          <span>Cronograma Dez/2026 – Dez/2027</span>
+        </div>
+        <button onclick="changeMonth(1)">▶</button>
+      </div>
+
+      <!-- 1. 200 Reais no cofre -->
+      <div class="habit-item" id="mcard-cofre">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">💰 R$ 200,00 no cofre</div>
+            <div class="habit-sub" id="m-cofre-sub">Guardar R$ 200 neste mês</div>
+          </div>
+          <button class="check-btn" id="chk-m-cofre" onclick="toggleMonthlyGoal('cofre')">✓</button>
+        </div>
+      </div>
+
+      <!-- 2. Comprar pelo menos 1 peça de roupa/acessório -->
+      <div class="habit-item" id="mcard-roupa">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">👕 1 peça de roupa / acessório</div>
+            <div class="habit-sub">Investir no visual pelo menos 1x no mês</div>
+          </div>
+          <button class="check-btn" id="chk-m-roupa" onclick="toggleMonthlyGoal('roupa')">✓</button>
+        </div>
+        <input type="text" id="m-roupa-note" class="text-input" placeholder="Qual peça ou acessório comprou?" onchange="saveMonthlyNote('roupaNote', this.value)" />
+      </div>
+
+      <!-- 3. Ler pelo menos 1 livro -->
+      <div class="habit-item" id="mcard-livro">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">📚 Ler pelo menos 1 livro</div>
+            <div class="habit-sub">Leitura concluída no mês</div>
+          </div>
+          <button class="check-btn" id="chk-m-livro" onclick="toggleMonthlyGoal('livro')">✓</button>
+        </div>
+        <input type="text" id="m-livro-note" class="text-input" placeholder="Título do livro lido no mês" onchange="saveMonthlyNote('livroNote', this.value)" />
+      </div>
+
+      <div class="section-title" style="margin-top:20px;">
+        <span>🏆 Metas Anuais (Dez/2026 – Dez/2027)</span>
+      </div>
+
+      <!-- Anual 1: Estruturar algum projeto novo -->
+      <div class="habit-item" id="acard-projeto">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">🚀 Estruturar algum projeto novo</div>
+            <div class="habit-sub">Planejamento, estruturação e execução anual</div>
+          </div>
+          <button class="check-btn" id="chk-a-projeto" onclick="toggleAnnualProject()">✓</button>
+        </div>
+        <input type="text" id="a-projeto-nome" class="text-input" placeholder="Nome do projeto novo" onchange="saveAnnualField('projectName', this.value)" />
+        <input type="text" id="a-projeto-etapas" class="text-input" placeholder="Próximo passo / Marco atual" onchange="saveAnnualField('projectStep', this.value)" />
+      </div>
+
+      <!-- Anual 2: Ler toda a Bíblia -->
+      <div class="habit-item" id="acard-biblia">
+        <div class="habit-row">
+          <div class="habit-info">
+            <div class="habit-title">✝️ Ler toda a Bíblia (1.189 capítulos)</div>
+            <div class="habit-sub" id="a-biblia-sub">Sincronizado com suas semanas + ajuste manual</div>
+          </div>
+          <span class="badge" id="a-biblia-pct">0%</span>
+        </div>
+        <div class="progress-wrap" style="margin-top:10px; margin-bottom:6px;">
+          <div class="progress-track">
+            <div id="annual-bible-bar" class="progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div class="sub-controls">
+          <button class="pill-btn" onclick="adjustManualBible(-1)">-1 Cap. Ajuste</button>
+          <button class="pill-btn accent" onclick="adjustManualBible(1)">+1 Cap. Ajuste</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HISTÓRICO & BACKUP -->
+    <section id="tab-historico" class="tab-pane">
+      <div class="section-title">
+        <span>🛡️ Backup & Compartilhamento</span>
+        <span class="badge">Local (Auto-Save)</span>
+      </div>
+      <div class="card">
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+          Tudo fica salvo automaticamente na memória deste navegador. Para compartilhar seu histórico com outro aparelho ou guardar uma cópia segura, baixe o arquivo de backup abaixo:
+        </p>
+        <div class="grid-2">
+          <button class="btn-primary" style="margin-top:0;" onclick="exportBackupJSON()">⬇️ Baixar Backup</button>
+          <button class="btn-secondary" style="margin-top:0;" onclick="document.getElementById('import-file').click()">⬆️ Restaurar Backup</button>
+        </div>
+        <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+        <button class="btn-secondary" onclick="copyReportToClipboard()">📋 Copiar Relatório (Semanal / Mensal / Anual)</button>
+      </div>
+
+      <div class="section-title">
+        <span>📊 Histórico Semanal Registrado</span>
+        <span class="badge" id="hist-week-count">0 semanas</span>
+      </div>
+      <div id="weekly-history-list"></div>
+
+      <div class="section-title">
+        <span>📆 Histórico Mensal</span>
+      </div>
+      <div id="monthly-history-list"></div>
+
+      <div class="section-title">
+        <span>🗓️ Últimos Dias Registrados</span>
+      </div>
+      <div id="daily-history-list"></div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-hoje" onclick="switchTab('hoje')">
+      <span class="nav-icon">✅</span>
+      <span>Hoje</span>
+    </button>
+    <button class="nav-item" id="nav-semana" onclick="switchTab('semana')">
+      <span class="nav-icon">📅</span>
+      <span>Semana</span>
+    </button>
+    <button class="nav-item" id="nav-mes-ano" onclick="switchTab('mes-ano')">
+      <span class="nav-icon">🏆</span>
+      <span>Mês & Ano</span>
+    </button>
+    <button class="nav-item" id="nav-historico" onclick="switchTab('historico')">
+      <span class="nav-icon">📜</span>
+      <span>Histórico</span>
+    </button>
+  </nav>
+
+  <script>
+    const LOCAL_CACHE_STORAGE = 'joao_projeto_1_ano_cache_v2';
+    const TOTAL_BIBLE_CHAPTERS = 1189;
+
+    // Default initial state
+    const defaultState = {
+      theme: 'dark',
+      updatedAt: 0,
+      daily: {},      // 'YYYY-MM-DD': { god1, god2, devocional, waterMl, proteina, celular, closed }
+      weekly: {},     // 'YYYY-Www' (Monday date key): { exercises: [bool x5], bibleChapters: num, bibliaNote: str, walkMinutes: num, studyDone: bool, studyTopic: str, locked: bool, archivedAt: str }
+      monthly: {},    // 'YYYY-MM': { cofre: bool, roupa: bool, roupaNote: str, livro: bool, livroNote: str }
+      annual: {
+        projectDone: false,
+        projectName: '',
+        projectStep: '',
+        manualBibleOffset: 0
+      },
+      caronaTimer: {
+        endTime: null // timestamp in ms
+      }
+    };
+
+    let state = loadInitialLocalState();
+    let currentDayOffset = 0;   // 0 = today
+    let currentWeekOffset = 0;  // 0 = this week
+    let selectedMonthKey = getDefaultProjectMonth();
+
+    function loadInitialLocalState() {
+      try {
+        // Migra dados antigos se existirem
+        const raw = localStorage.getItem(LOCAL_CACHE_STORAGE) || localStorage.getItem('joao_projeto_1_ano_v1');
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return mergeWithDefault(parsed);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function mergeWithDefault(parsed) {
+      return {
+        ...JSON.parse(JSON.stringify(defaultState)),
+        ...parsed,
+        daily: parsed.daily || {},
+        weekly: parsed.weekly || {},
+        monthly: parsed.monthly || {},
+        annual: { ...defaultState.annual, ...(parsed.annual || {}) },
+        caronaTimer: { ...defaultState.caronaTimer, ...(parsed.caronaTimer || {}) }
+      };
+    }
+
+    function saveState(silent = false) {
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(LOCAL_CACHE_STORAGE, JSON.stringify(state));
+      } catch (e) {
+        showToast('Erro ao salvar no navegador!');
+        return;
+      }
+      updateKPIs();
+      if (!silent) showToast('Progresso salvo!');
+    }
+
+    function refreshAllUI() {
+      applyTheme();
+      updateKPIs();
+      renderDailyTab();
+      renderWeeklyTab();
+      renderMonthYearTab();
+      renderHistoryTab();
+      updateCaronaTimerUI();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // Date Helpers
+    function getLocalDateObj(offsetDays = 0) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      return d;
+    }
+
+    function formatDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getMondayOfWeek(dateObj) {
+      const d = new Date(dateObj);
+      d.setHours(12, 0, 0, 0);
+      const day = d.getDay(); // 0=Sun, 1=Mon
+      const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+      d.setDate(diff);
+      return d;
+    }
+
+    function getWeekKeyFromDate(dateObj) {
+      const mon = getMondayOfWeek(dateObj);
+      return formatDateKey(mon);
+    }
+
+    function getDefaultProjectMonth() {
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      if (ym < '2026-12') return '2026-12';
+      if (ym > '2027-12') return '2027-12';
+      return ym;
+    }
+
+    // Theme
+    function applyTheme() {
+      if (state.theme === 'light') {
+        document.body.classList.add('light-mode');
+      } else {
+        document.body.classList.remove('light-mode');
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState(true);
+    }
+
+    // Navigation
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+      document.getElementById(`nav-${tabName}`).classList.add('active');
+
+      if (tabName === 'hoje') renderDailyTab();
+      if (tabName === 'semana') renderWeeklyTab();
+      if (tabName === 'mes-ano') renderMonthYearTab();
+      if (tabName === 'historico') renderHistoryTab();
+    }
+
+    // ================= TAB 1: HOJE =================
+    function getDailyRecord(dateKey) {
+      if (!state.daily[dateKey]) {
+        state.daily[dateKey] = {
+          god1: false,
+          god2: false,
+          devocional: false,
+          waterMl: 0,
+          proteina: false,
+          celular: false,
+          closed: false
+        };
+      }
+      return state.daily[dateKey];
+    }
+
+    function isDayLocked(dateObj) {
+      const wkKey = getWeekKeyFromDate(dateObj);
+      return Boolean(state.weekly[wkKey] && state.weekly[wkKey].locked);
+    }
+
+    function changeDay(delta) {
+      currentDayOffset += delta;
+      renderDailyTab();
+    }
+
+    function renderDailyTab() {
+      const dObj = getLocalDateObj(currentDayOffset);
+      const dateKey = formatDateKey(dObj);
+      const rec = getDailyRecord(dateKey);
+      const locked = isDayLocked(dObj);
+
+      const diasSemana = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+      const label = currentDayOffset === 0 ? `Hoje (${dObj.toLocaleDateString('pt-BR')})`
+                  : currentDayOffset === -1 ? `Ontem (${dObj.toLocaleDateString('pt-BR')})`
+                  : dObj.toLocaleDateString('pt-BR');
+
+      document.getElementById('selected-date-label').textContent = label;
+      document.getElementById('selected-date-sub').textContent = diasSemana[dObj.getDay()];
+      document.getElementById('past-week-lock-notice').style.display = locked ? 'flex' : 'none';
+
+      // 1. God 2x
+      const godDone = rec.god1 && rec.god2;
+      setCardState('card-god', 'chk-god-total', godDone);
+      document.getElementById('btn-god-1').classList.toggle('active', rec.god1);
+      document.getElementById('btn-god-2').classList.toggle('active', rec.god2);
+
+      // 2. Devocional
+      setCardState('card-devocional', 'chk-devocional', rec.devocional);
+
+      // 3. Agua 3L
+      const waterDone = rec.waterMl >= 3000;
+      const missing = Math.max(0, 3000 - rec.waterMl);
+      document.getElementById('agua-sub').textContent = waterDone
+        ? `${rec.waterMl} ml / 3.000 ml — Meta batida! 🎉`
+        : `${rec.waterMl} ml / 3.000 ml (Faltam ${missing} ml)`;
+      setCardState('card-agua', 'chk-agua', waterDone);
+
+      // 4. Proteina
+      setCardState('card-proteina', 'chk-proteina', rec.proteina);
+
+      // 5. Celular apos carona
+      setCardState('card-celular', 'chk-celular', rec.celular);
+
+      // Progress
+      const count = [godDone, rec.devocional, waterDone, rec.proteina, rec.celular].filter(Boolean).length;
+      const pct = Math.round((count / 5) * 100);
+      document.getElementById('daily-progress-text').textContent = `${count}/5 (${pct}%)`;
+      document.getElementById('daily-progress-bar').style.width = `${pct}%`;
+    }
+
+    function setCardState(cardId, chkId, isDone) {
+      document.getElementById(cardId).classList.toggle('completed', isDone);
+      document.getElementById(chkId).classList.toggle('checked', isDone);
+    }
+
+    function checkLockGuard() {
+      const dObj = getLocalDateObj(currentDayOffset);
+      if (isDayLocked(dObj)) {
+        showToast('Semana encerrada! Sem alterar histórico passado.');
+        return true;
+      }
+      return false;
+    }
+
+    function toggleGodPart(part) {
+      if (checkLockGuard()) return;
+      const key = formatDateKey(getLocalDateObj(currentDayOffset));
+      const rec = getDailyRecord(key);
+      if (part === 1) rec.god1 = !rec.god1;
+      if (part === 2) rec.god2 = !rec.god2;
+      saveState();
+      renderDailyTab();
+    }
+
+    function toggleGodBoth() {
+      if (checkLockGuard()) return;
+      const key = formatDateKey(getLocalDateObj(currentDayOffset));
+      const rec = getDailyRecord(key);
+      const next = !(rec.god1 && rec.god2);
+      rec.god1 = next;
+      rec.god2 = next;
+      saveState();
+      renderDailyTab();
+    }
+
+    function toggleDailyBool(field) {
+      if (checkLockGuard()) return;
+      const key = formatDateKey(getLocalDateObj(currentDayOffset));
+      const rec = getDailyRecord(key);
+      rec[field] = !rec[field];
+      saveState();
+      renderDailyTab();
+    }
+
+    function addWater(ml) {
+      if (checkLockGuard()) return;
+      const key = formatDateKey(getLocalDateObj(currentDayOffset));
+      const rec = getDailyRecord(key);
+      rec.waterMl = Math.max(0, (rec.waterMl || 0) + ml);
+      saveState();
+      renderDailyTab();
+    }
+
+    function toggleWaterFull() {
+      if (checkLockGuard()) return;
+      const key = formatDateKey(getLocalDateObj(currentDayOffset));
+      const rec = getDailyRecord(key);
+      rec.waterMl = rec.waterMl >= 3000 ? 0 : 3000;
+      saveState();
+      renderDailyTab();
+    }
+
+    function finalizeDaySummary() {
+      const key = formatDateKey(getLocalDateObj(currentDayOffset));
+      const rec = getDailyRecord(key);
+      rec.closed = true;
+      saveState(true);
+      const doneCount = [rec.god1 && rec.god2, rec.devocional, rec.waterMl >= 3000, rec.proteina, rec.celular].filter(Boolean).length;
+      showToast(`Dia registrado: ${doneCount}/5 metas concluídas!`);
+    }
+
+    // Carona 3h Countdown Timer
+    function startCaronaTimer() {
+      const threeHoursMs = 3 * 60 * 60 * 1000;
+      state.caronaTimer.endTime = Date.now() + threeHoursMs;
+      saveState(true);
+      showToast('Timer de 3h iniciado! Apenas louvores liberados.');
+      updateCaronaTimerUI();
+    }
+
+    function resetCaronaTimer() {
+      state.caronaTimer.endTime = null;
+      saveState(true);
+      updateCaronaTimerUI();
+    }
+
+    function updateCaronaTimerUI() {
+      const display = document.getElementById('carona-timer-display');
+      const btn = document.getElementById('btn-carona-start');
+      if (!state.caronaTimer.endTime) {
+        display.textContent = '03:00:00';
+        display.style.color = 'var(--accent)';
+        btn.textContent = 'Iniciar 3h';
+        return;
+      }
+      const remaining = state.caronaTimer.endTime - Date.now();
+      if (remaining <= 0) {
+        display.textContent = 'LIBERADO! ✅';
+        display.style.color = 'var(--primary)';
+        btn.textContent = 'Reiniciar';
+        return;
+      }
+      const totalSec = Math.floor(remaining / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      display.textContent = `${h}:${m}:${s}`;
+      display.style.color = 'var(--warning)';
+      btn.textContent = 'Rodando...';
+    }
+
+    setInterval(updateCaronaTimerUI, 1000);
+
+    // ================= TAB 2: SEMANA =================
+    function getWeeklyRecord(wkKey) {
+      if (!state.weekly[wkKey]) {
+        state.weekly[wkKey] = {
+          exercises: [false, false, false, false, false],
+          bibleChapters: 0,
+          bibliaNote: '',
+          walkMinutes: 0,
+          studyDone: false,
+          studyTopic: '',
+          locked: false,
+          archivedAt: null
+        };
+      }
+      return state.weekly[wkKey];
+    }
+
+    function changeWeek(delta) {
+      currentWeekOffset += delta;
+      renderWeeklyTab();
+    }
+
+    function renderWeeklyTab() {
+      const refDate = getLocalDateObj(currentWeekOffset * 7);
+      const mon = getMondayOfWeek(refDate);
+      const sun = new Date(mon);
+      sun.setDate(mon.getDate() + 6);
+
+      const wkKey = formatDateKey(mon);
+      const wRec = getWeeklyRecord(wkKey);
+
+      const rangeText = `${mon.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} a ${sun.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })}`;
+      document.getElementById('week-range-label').textContent = currentWeekOffset === 0 ? `Semana Atual (${rangeText})` : `Semana (${rangeText})`;
+      document.getElementById('week-days-left').textContent = wRec.locked ? '🔒 Semana Encerrada e Salva' : 'Segunda a Domingo • Sem deixar devendo';
+
+      // 1. Exercises (5x)
+      const exCount = wRec.exercises.filter(Boolean).length;
+      const exDone = exCount >= 5;
+      document.getElementById('wcard-exercicios').classList.toggle('completed', exDone);
+      document.getElementById('badge-ex').textContent = `${exCount}/5`;
+      document.getElementById('w-ex-sub').textContent = exDone ? 'Meta de 5 treinos concluída! 💪' : `${exCount} de 5 treinos concluídos`;
+
+      const pillsContainer = document.getElementById('exercise-pills-container');
+      pillsContainer.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'ex-pill' + (wRec.exercises[i] ? ' done' : '');
+        btn.textContent = `Treino ${i + 1}`;
+        btn.onclick = () => toggleExercisePill(wkKey, i);
+        pillsContainer.appendChild(btn);
+      }
+
+      // 2. Bible chapters
+      const bibDone = wRec.bibleChapters >= 1;
+      document.getElementById('wcard-biblia').classList.toggle('completed', bibDone);
+      document.getElementById('badge-biblia').textContent = `${wRec.bibleChapters} cap`;
+      document.getElementById('w-biblia-sub').textContent = `Mínimo: ${wRec.bibleChapters >= 1 ? 'OK (1+)' : '0/1'} | Ritmo Bíblia Toda: ${wRec.bibleChapters}/23 cap`;
+      document.getElementById('w-biblia-note').value = wRec.bibliaNote || '';
+
+      // 3. Walk 200 min
+      const camDone = wRec.walkMinutes >= 200;
+      document.getElementById('wcard-caminhada').classList.toggle('completed', camDone);
+      document.getElementById('badge-cam').textContent = `${wRec.walkMinutes}/200m`;
+      document.getElementById('w-cam-sub').textContent = camDone
+        ? `${wRec.walkMinutes} min concluídos! 🚶‍♂️`
+        : `${wRec.walkMinutes} / 200 min (Faltam ${200 - wRec.walkMinutes} min)`;
+
+      // 4. Study something new
+      document.getElementById('wcard-estudo').classList.toggle('completed', wRec.studyDone);
+      document.getElementById('chk-w-estudo').classList.toggle('checked', wRec.studyDone);
+      document.getElementById('w-estudo-topic').value = wRec.studyTopic || '';
+
+      // Progress
+      const wDoneCount = [exDone, bibDone, camDone, wRec.studyDone].filter(Boolean).length;
+      const pct = Math.round((wDoneCount / 4) * 100);
+      document.getElementById('weekly-progress-text').textContent = `${wDoneCount}/4 (${pct}%)`;
+      document.getElementById('weekly-progress-bar').style.width = `${pct}%`;
+    }
+
+    function getActiveWeekKey() {
+      const refDate = getLocalDateObj(currentWeekOffset * 7);
+      return getWeekKeyFromDate(refDate);
+    }
+
+    function toggleExercisePill(wkKey, index) {
+      const wRec = getWeeklyRecord(wkKey);
+      if (wRec.locked) { showToast('Semana já encerrada!'); return; }
+      wRec.exercises[index] = !wRec.exercises[index];
+      saveState();
+      renderWeeklyTab();
+    }
+
+    function addWeeklyChapters(delta) {
+      const wkKey = getActiveWeekKey();
+      const wRec = getWeeklyRecord(wkKey);
+      if (wRec.locked) { showToast('Semana já encerrada!'); return; }
+      wRec.bibleChapters = Math.max(0, (wRec.bibleChapters || 0) + delta);
+      saveState();
+      renderWeeklyTab();
+    }
+
+    function addWalkMinutes(delta) {
+      const wkKey = getActiveWeekKey();
+      const wRec = getWeeklyRecord(wkKey);
+      if (wRec.locked) { showToast('Semana já encerrada!'); return; }
+      wRec.walkMinutes = Math.max(0, (wRec.walkMinutes || 0) + delta);
+      saveState();
+      renderWeeklyTab();
+    }
+
+    function toggleWeeklyStudy() {
+      const wkKey = getActiveWeekKey();
+      const wRec = getWeeklyRecord(wkKey);
+      if (wRec.locked) { showToast('Semana já encerrada!'); return; }
+      wRec.studyDone = !wRec.studyDone;
+      saveState();
+      renderWeeklyTab();
+    }
+
+    function saveWeeklyNote(field, val) {
+      const wkKey = getActiveWeekKey();
+      const wRec = getWeeklyRecord(wkKey);
+      wRec[field] = val;
+      saveState(true);
+    }
+
+    function archiveCurrentWeek() {
+      const wkKey = getActiveWeekKey();
+      const wRec = getWeeklyRecord(wkKey);
+      wRec.locked = true;
+      wRec.archivedAt = new Date().toISOString();
+      saveState(true);
+      renderWeeklyTab();
+      showToast('Semana encerrada e arquivada no histórico!');
+    }
+
+    // ================= TAB 3: MÊS & ANO =================
+    function getMonthlyRecord(mKey) {
+      if (!state.monthly[mKey]) {
+        state.monthly[mKey] = {
+          cofre: false,
+          roupa: false,
+          roupaNote: '',
+          livro: false,
+          livroNote: ''
+        };
+      }
+      return state.monthly[mKey];
+    }
+
+    function changeMonth(delta) {
+      const [y, m] = selectedMonthKey.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      selectedMonthKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      renderMonthYearTab();
+    }
+
+    function renderMonthYearTab() {
+      const [y, m] = selectedMonthKey.split('-').map(Number);
+      const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+      document.getElementById('selected-month-label').textContent = `${meses[m - 1]} ${y}`;
+
+      const mRec = getMonthlyRecord(selectedMonthKey);
+
+      // 1. Cofre R$ 200
+      setCardState('mcard-cofre', 'chk-m-cofre', mRec.cofre);
+
+      // 2. Roupa / acessório
+      setCardState('mcard-roupa', 'chk-m-roupa', mRec.roupa);
+      document.getElementById('m-roupa-note').value = mRec.roupaNote || '';
+
+      // 3. Livro
+      setCardState('mcard-livro', 'chk-m-livro', mRec.livro);
+      document.getElementById('m-livro-note').value = mRec.livroNote || '';
+
+      const mDone = [mRec.cofre, mRec.roupa, mRec.livro].filter(Boolean).length;
+      document.getElementById('month-status-badge').textContent = `${mDone}/3`;
+
+      // Metas Anuais
+      setCardState('acard-projeto', 'chk-a-projeto', state.annual.projectDone);
+      document.getElementById('a-projeto-nome').value = state.annual.projectName || '';
+      document.getElementById('a-projeto-etapas').value = state.annual.projectStep || '';
+
+      const totalCap = getTotalBibleChapters();
+      const pct = Math.min(100, Math.round((totalCap / TOTAL_BIBLE_CHAPTERS) * 100));
+      document.getElementById('a-biblia-sub').textContent = `${totalCap} / ${TOTAL_BIBLE_CHAPTERS} capítulos lidos no total`;
+      document.getElementById('a-biblia-pct').textContent = `${pct}%`;
+      document.getElementById('annual-bible-bar').style.width = `${pct}%`;
+      document.getElementById('acard-biblia').classList.toggle('completed', totalCap >= TOTAL_BIBLE_CHAPTERS);
+    }
+
+    function toggleMonthlyGoal(field) {
+      const mRec = getMonthlyRecord(selectedMonthKey);
+      mRec[field] = !mRec[field];
+      saveState();
+      renderMonthYearTab();
+    }
+
+    function saveMonthlyNote(field, val) {
+      const mRec = getMonthlyRecord(selectedMonthKey);
+      mRec[field] = val;
+      saveState(true);
+    }
+
+    function toggleAnnualProject() {
+      state.annual.projectDone = !state.annual.projectDone;
+      saveState();
+      renderMonthYearTab();
+    }
+
+    function saveAnnualField(field, val) {
+      state.annual[field] = val;
+      saveState(true);
+    }
+
+    function getTotalBibleChapters() {
+      let sum = Number(state.annual.manualBibleOffset || 0);
+      Object.values(state.weekly).forEach(w => {
+        sum += Number(w.bibleChapters || 0);
+      });
+      return Math.max(0, sum);
+    }
+
+    function adjustManualBible(delta) {
+      state.annual.manualBibleOffset = Number(state.annual.manualBibleOffset || 0) + delta;
+      saveState();
+      renderMonthYearTab();
+    }
+
+    // ================= KPIs DO TOPO =================
+    function updateKPIs() {
+      // 1. Sequência de dias seguidos (100% completos)
+      let streak = 0;
+      let offset = 0;
+      for (let i = 0; i < 400; i++) {
+        const dObj = getLocalDateObj(offset);
+        const key = formatDateKey(dObj);
+        const rec = state.daily[key];
+        const done = rec && rec.god1 && rec.god2 && rec.devocional && rec.waterMl >= 3000 && rec.proteina && rec.celular;
+        if (done) {
+          streak++;
+          offset--;
+        } else if (i === 0) {
+          // Se hoje ainda não finalizou, verifica ontem
+          offset--;
+        } else {
+          break;
+        }
+      }
+      document.getElementById('kpi-streak').textContent = `${streak}d`;
+
+      // 2. Cofre e Livros
+      let cofreTotal = 0;
+      let livrosTotal = 0;
+      Object.values(state.monthly).forEach(m => {
+        if (m.cofre) cofreTotal += 200;
+        if (m.livro) livrosTotal += 1;
+      });
+      document.getElementById('kpi-cofre').textContent = `R$ ${cofreTotal}`;
+      document.getElementById('kpi-livros').textContent = `${livrosTotal}/12`;
+
+      // 3. Bíblia total
+      const totalCap = getTotalBibleChapters();
+      document.getElementById('kpi-biblia').textContent = `${totalCap}/${TOTAL_BIBLE_CHAPTERS}`;
+    }
+
+    // ================= TAB 4: HISTÓRICO & BACKUP =================
+    function renderHistoryTab() {
+      // Semanas
+      const weekKeys = Object.keys(state.weekly).sort().reverse();
+      document.getElementById('hist-week-count').textContent = `${weekKeys.length} semana(s)`;
+      const wList = document.getElementById('weekly-history-list');
+
+      if (weekKeys.length === 0) {
+        wList.innerHTML = `<div class="card"><p class="small-note">Nenhuma semana registrada ainda.</p></div>`;
+      } else {
+        wList.innerHTML = weekKeys.map(wk => {
+          const w = state.weekly[wk];
+          const exCount = (w.exercises || []).filter(Boolean).length;
+          const score = [exCount >= 5, w.bibleChapters >= 1, w.walkMinutes >= 200, w.studyDone].filter(Boolean).length;
+          return `
+            <div class="history-item">
+              <div class="history-head">
+                <span>Semana de ${wk.split('-').reverse().join('/')} ${w.locked ? '🔒' : ''}</span>
+                <span class="badge ${score === 4 ? '' : 'warn'}">${score}/4</span>
+              </div>
+              <div class="history-meta">
+                Treinos: ${exCount}/5 • Bíblia: ${w.bibleChapters} cap • Caminhada: ${w.walkMinutes}/200m • Estudo: ${w.studyDone ? (w.studyTopic || 'Concluído') : 'Pendente'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Meses
+      const mKeys = Object.keys(state.monthly).sort().reverse();
+      const mList = document.getElementById('monthly-history-list');
+      if (mKeys.length === 0) {
+        mList.innerHTML = `<div class="card"><p class="small-note">Nenhum registro mensal marcado ainda.</p></div>`;
+      } else {
+        mList.innerHTML = mKeys.map(mk => {
+          const m = state.monthly[mk];
+          const score = [m.cofre, m.roupa, m.livro].filter(Boolean).length;
+          return `
+            <div class="history-item">
+              <div class="history-head">
+                <span>Mês ${mk.split('-').reverse().join('/')}</span>
+                <span class="badge ${score === 3 ? '' : 'warn'}">${score}/3</span>
+              </div>
+              <div class="history-meta">
+                Cofre R$200: ${m.cofre ? '✅' : '⏳'} • Roupa: ${m.roupa ? (m.roupaNote || '✅') : '⏳'} • Livro: ${m.livro ? (m.livroNote || '✅') : '⏳'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Últimos 14 dias
+      const dKeys = Object.keys(state.daily).sort().reverse().slice(0, 14);
+      const dList = document.getElementById('daily-history-list');
+      if (dKeys.length === 0) {
+        dList.innerHTML = `<div class="card"><p class="small-note">Nenhum dia registrado ainda.</p></div>`;
+      } else {
+        dList.innerHTML = dKeys.map(dk => {
+          const d = state.daily[dk];
+          const score = [d.god1 && d.god2, d.devocional, d.waterMl >= 3000, d.proteina, d.celular].filter(Boolean).length;
+          return `
+            <div class="history-item">
+              <div class="history-head">
+                <span>Dia ${dk.split('-').reverse().join('/')}</span>
+                <span class="badge ${score === 5 ? '' : 'warn'}">${score}/5</span>
+              </div>
+              <div class="history-meta">
+                Oração 2x: ${d.god1 && d.god2 ? '✅' : '⏳'} • Devocional: ${d.devocional ? '✅' : '⏳'} • Água: ${d.waterMl}ml • Proteína: ${d.proteina ? '✅' : '⏳'} • Celular 3h: ${d.celular ? '✅' : '⏳'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup_projeto_1_ano_${formatDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup baixado com sucesso!');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported.daily || !imported.weekly) throw new Error('Formato inválido');
+          state = {
+            ...JSON.parse(JSON.stringify(defaultState)),
+            ...imported,
+            annual: { ...defaultState.annual, ...(imported.annual || {}) },
+            caronaTimer: { ...defaultState.caronaTimer, ...(imported.caronaTimer || {}) }
+          };
+          saveState(true);
+          applyTheme();
+          renderDailyTab();
+          renderWeeklyTab();
+          renderMonthYearTab();
+          renderHistoryTab();
+          showToast('Histórico restaurado com sucesso!');
+        } catch (err) {
+          showToast('Arquivo de backup inválido!');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function copyReportToClipboard() {
+      const todayKey = formatDateKey(new Date());
+      const d = getDailyRecord(todayKey);
+      const wkKey = getWeekKeyFromDate(new Date());
+      const w = getWeeklyRecord(wkKey);
+      const exCount = (w.exercises || []).filter(Boolean).length;
+
+      let cofreTotal = 0;
+      let livrosTotal = 0;
+      Object.values(state.monthly).forEach(m => {
+        if (m.cofre) cofreTotal += 200;
+        if (m.livro) livrosTotal += 1;
+      });
+
+      const report = [
+        `🎯 *PROJETO 1 ANO (Dez/2026 – Dez/2027)*`,
+        `📅 Data: ${todayKey.split('-').reverse().join('/')}`,
+        ``,
+        `*HOJE:*`,
+        `• Conversa com Deus (2x): ${d.god1 && d.god2 ? '✅' : '⏳'}`,
+        `• Devocional manhã: ${d.devocional ? '✅' : '⏳'}`,
+        `• Água: ${d.waterMl}ml / 3000ml`,
+        `• Proteínas: ${d.proteina ? '✅' : '⏳'}`,
+        `• Celular 3h pós-carona: ${d.celular ? '✅' : '⏳'}`,
+        ``,
+        `*SEMANA ATUAL:*`,
+        `• Exercícios: ${exCount}/5`,
+        `• Bíblia: ${w.bibleChapters} cap`,
+        `• Caminhada: ${w.walkMinutes}/200 min`,
+        `• Estudo novo: ${w.studyDone ? '✅ ' + (w.studyTopic || '') : '⏳'}`,
+        ``,
+        `*ACUMULADO ANUAL:*`,
+        `• Bíblia Total: ${getTotalBibleChapters()}/${TOTAL_BIBLE_CHAPTERS} cap`,
+        `• Cofre: R$ ${cofreTotal}`,
+        `• Livros: ${livrosTotal}/12`,
+        `• Projeto Novo: ${state.annual.projectDone ? '✅ Concluído' : (state.annual.projectName || 'Em andamento')}`
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = report;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Relatório copiado para colar no WhatsApp/Notas!');
+      } catch (err) {
+        showToast('Não foi possível copiar.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Inicialização
+    window.onload = function() {
+      refreshAllUI();
+    };
+  </script>
+</body>
+</html>
